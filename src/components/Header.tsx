@@ -54,11 +54,12 @@ const Header = ({ theme, onThemeToggle }: HeaderProps) => {
           <>
             <h1 className={styles.name}>Goutham A R</h1>
             <p className={styles.role}>Software Developer</p>
+            <p className={styles.hook}>I build distributed systems and AI infrastructure that hold up in production.</p>
             <p className={styles.summary}>
-              Full-stack engineer with 2+ years of experience building high-throughput data pipelines,
-              async architectures, and AI-powered automation systems. Driven by a compulsion to understand
-              systems from the inside out: compilers, operating systems, GPU pipelines, and the layers
-              that are treated as black boxes.
+              Full-stack engineer with 3+ years building high-throughput data pipelines, async architectures
+              and AI-powered automation, including the data side of a 14-billion-row Oracle to PostgreSQL
+              migration. Driven by a compulsion to understand systems from the inside out, from compilers and
+              operating systems to GPU pipelines and the other layers people treat as black boxes.
             </p>
             
             <nav className={styles.links}>

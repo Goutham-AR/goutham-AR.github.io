@@ -1,10 +1,10 @@
 import styles from "./Skills.module.css"
 
 const skillsData = {
-  "Core Languages": ["C", "Go", "TypeScript", "C++", "Python", "C#"],
+  "Core Languages": ["C", "Go", "TypeScript", "Python", "SQL", "C++", "C#"],
   "Backend / Infra": ["Gin", "Express", "NestJS", "FastAPI", "ASP.NET", "Docker", "Kubernetes", "Azure"],
   "Frontend": ["React", "ECharts"],
-  "Data / Observability": ["PostgreSQL", "MongoDB", "Apache Druid", "Kafka", "Milvus", "Grafana"],
+  "Data / Observability": ["PostgreSQL (PL/pgSQL, query tuning)", "Oracle (PL/SQL)", "ora2pg", "MongoDB", "Druid", "Kafka", "Milvus", "Grafana"],
 }
 
 const Skills = () => {

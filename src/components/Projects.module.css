@@ -23,6 +23,38 @@
   margin-bottom: var(--space-lg);
 }
 
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.repoLink {
+  display: inline-flex;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.repoLink:hover,
+.repoLink:focus-visible {
+  color: var(--accent);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 4px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  overflow-x: auto;
+  white-space: pre;
+}
+
 .folderIcon {
   color: var(--accent);
 }

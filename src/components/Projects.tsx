@@ -5,24 +5,41 @@ interface Project {
   description: string
   tech: string[]
   highlight?: string
+  link?: string
+  code?: string
 }
+
+const solvSample = `struct Dog { name: string, age = 0, owner: string? = nil }
+
+def Dog.greet(self, greeting: string) = greeting + ", " + self.name;
+
+def oldest(dogs: [Dog]) -> Dog? {
+  def oldest: Dog? = nil;
+  for dog in dogs {
+    if oldest == nil or dog.age > oldest.age { oldest = dog; }
+  }
+  oldest
+}`
 
 const projects: Project[] = [
   {
     title: "Solv",
-    description: "Complete compiler toolchain from scratch: lexer, recursive descent parser, bytecode compiler, and a stack-based VM with OOP support and an interactive REPL. ~8,000 lines of C; benchmarks run 3–5× faster than a naive tree-walk interpreter.",
-    tech: ["C", "Compiler Design", "VM"],
+    description: "A statically typed language and full toolchain I am building from scratch, about 20,000 lines of C: parser, type checker with generics, bytecode compiler, stack-based VM with garbage collection, modules, a standard library and lightweight tasks on epoll/kqueue. Ships with a language server and Neovim and VS Code extensions.",
+    tech: ["C", "Compiler Design", "VM", "Language Server"],
     highlight: "Systems Programming",
+    link: "https://github.com/Goutham-AR/solv",
+    code: solvSample,
   },
   {
-    title: "Cross-platform 2D/3D Game Engine",
-    description: "Modular, layer-based engine with custom 2D/3D renderers, an event-driven input system, and CMake build configuration. Integrates GLFW, ImGui, and GLM; capable of rendering ~50K sprites at 60 fps on mid-range hardware.",
+    title: "2D/3D Game Engine",
+    description: "A modular, layer-based engine with custom 2D and 3D renderers, event-driven input and a CMake build, using GLFW, ImGui and GLM. Renders ~50K sprites at 60 fps on mid-range hardware.",
     tech: ["C++", "OpenGL", "GLFW", "ImGui"],
     highlight: "Graphics Programming",
+    link: "https://github.com/Goutham-AR/ge_engine",
   },
   {
     title: "Anchor DB",
-    description: "Distributed key-value store built from scratch in C, progressing from an in-memory hash table through a full LSM-tree storage engine (MemTable, SSTable, WAL, compaction, Bloom filters) toward Raft-based consensus and hash-ring partitioning.",
+    description: "A distributed key-value store I am building from scratch in C. It has an LSM-tree storage engine with MemTable, SSTable, WAL, compaction and Bloom filters, with Raft consensus and hash-ring partitioning next.",
     tech: ["C", "LSM-Tree", "Distributed Systems"],
     highlight: "Backend Systems",
   },
@@ -40,13 +57,30 @@ const Projects = () => {
           <article key={index} className={styles.card}>
             <div className={styles.cardHeader}>
               <FolderIcon />
-              {project.highlight && (
-                <span className={styles.highlight}>{project.highlight}</span>
-              )}
+              <div className={styles.headerRight}>
+                {project.highlight && (
+                  <span className={styles.highlight}>{project.highlight}</span>
+                )}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.repoLink}
+                    aria-label={`${project.title} on GitHub`}
+                  >
+                    <GitHubIcon />
+                  </a>
+                )}
+              </div>
             </div>
             
             <h3 className={styles.title}>{project.title}</h3>
             <p className={styles.description}>{project.description}</p>
+
+            {project.code && (
+              <pre className={styles.code}><code>{project.code}</code></pre>
+            )}
             
             <div className={styles.tech}>
               {project.tech.map((t) => (
@@ -63,6 +97,12 @@ const Projects = () => {
 const FolderIcon = () => (
   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className={styles.folderIcon}>
     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+  </svg>
+)
+
+const GitHubIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
   </svg>
 )
 

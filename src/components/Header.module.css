@@ -85,6 +85,14 @@
   margin-bottom: var(--space-md);
 }
 
+.hook {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--accent);
+  margin-top: calc(-1 * var(--space-sm));
+  margin-bottom: var(--space-md);
+}
+
 .summary {
   font-size: 0.9375rem;
   color: var(--text-secondary);

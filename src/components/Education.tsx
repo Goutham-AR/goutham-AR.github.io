@@ -12,9 +12,9 @@ const Education = () => {
           <GraduationIcon />
         </div>
         <div className={styles.content}>
-          <h3 className={styles.degree}>B-Tech in Computer Science</h3>
+          <h3 className={styles.degree}>B.Tech in Computer Science</h3>
           <p className={styles.institution}>Muthoot Institute of Technology and Science</p>
-          <time className={styles.year}>2019 - 2023</time>
+          <time className={styles.year}>2019 – 2023</time>
         </div>
       </div>
     </section>
