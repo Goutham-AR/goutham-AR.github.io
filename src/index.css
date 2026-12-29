@@ -18,6 +18,15 @@
   --accent: #f97316;
   --accent-hover: #fb923c;
   --border: #334155;
+
+  /* Syntax highlighting */
+  --syn-keyword: #f97316;
+  --syn-type: #38bdf8;
+  --syn-string: #a3e635;
+  --syn-constant: #c084fc;
+  --syn-function: #facc15;
+  --syn-operator: #94a3b8;
+  --syn-comment: #64748b;
   
   /* Typography */
   --font-mono: "JetBrains Mono", "Fira Code", "IBM Plex Mono", monospace;
@@ -51,6 +60,13 @@
   --accent: #d97706;
   --accent-hover: #b45309;
   --border: #e6dccf;
+  --syn-keyword: #c2410c;
+  --syn-type: #0369a1;
+  --syn-string: #4d7c0f;
+  --syn-constant: #7e22ce;
+  --syn-function: #a16207;
+  --syn-operator: #6b5d4a;
+  --syn-comment: #8b7d6b;
   color-scheme: light;
 }
 

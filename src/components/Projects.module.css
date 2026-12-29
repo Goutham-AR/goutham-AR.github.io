@@ -60,6 +60,14 @@
   white-space: pre;
 }
 
+.synKeyword { color: var(--syn-keyword); }
+.synType { color: var(--syn-type); }
+.synString { color: var(--syn-string); }
+.synConstant { color: var(--syn-constant); }
+.synFunction { color: var(--syn-function); }
+.synOperator { color: var(--syn-operator); }
+.synComment { color: var(--syn-comment); font-style: italic; }
+
 .folderIcon {
   color: var(--accent);
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import styles from "./Projects.module.css"
 
 interface Project {
@@ -45,6 +46,43 @@ const projects: Project[] = [
   },
 ]
 
+// Token classes follow the Solv VS Code grammar (Goutham-AR/solv-vscode, syntaxes/solv.tmLanguage.json)
+const SOLV_KEYWORDS = new Set([
+  "def", "struct", "enum", "if", "else", "match", "for", "in", "while", "return",
+  "needs", "break", "continue", "use", "as", "pub", "and", "or",
+])
+const SOLV_CONSTANTS = new Set(["true", "false", "nil", "self"])
+const SOLV_PRIMITIVES = new Set(["number", "string", "bool", "any"])
+const SOLV_TOKEN = /(\/\/.*)|("(?:\\.|[^"\\])*")|(\b\d+(?:\.\d+)?(?:[eE][-+]?\d+)?\b)|([A-Za-z_]\w*)|(=>|->|\.\.=?|[=!<>]=|[-+*/%!=<>|?])/g
+
+const identifierClass = (word: string, rest: string): string | undefined => {
+  if (SOLV_KEYWORDS.has(word)) return styles.synKeyword
+  if (SOLV_CONSTANTS.has(word)) return styles.synConstant
+  if (SOLV_PRIMITIVES.has(word) || /^[A-Z]/.test(word)) return styles.synType
+  if (/^\s*\(/.test(rest)) return styles.synFunction
+  return undefined
+}
+
+const highlightSolv = (code: string): ReactNode[] => {
+  const nodes: ReactNode[] = []
+  let last = 0
+  for (const match of code.matchAll(SOLV_TOKEN)) {
+    const [text, comment, str, num, ident, op] = match
+    const start = match.index ?? 0
+    if (start > last) nodes.push(code.slice(last, start))
+    let className: string | undefined
+    if (comment) className = styles.synComment
+    else if (str) className = styles.synString
+    else if (num) className = styles.synConstant
+    else if (ident) className = identifierClass(ident, code.slice(start + text.length))
+    else if (op) className = styles.synOperator
+    nodes.push(className ? <span key={start} className={className}>{text}</span> : text)
+    last = start + text.length
+  }
+  if (last < code.length) nodes.push(code.slice(last))
+  return nodes
+}
+
 const Projects = () => {
   return (
     <section className="section" id="projects">
@@ -79,7 +117,7 @@ const Projects = () => {
             <p className={styles.description}>{project.description}</p>
 
             {project.code && (
-              <pre className={styles.code}><code>{project.code}</code></pre>
+              <pre className={styles.code}><code>{highlightSolv(project.code)}</code></pre>
             )}
             
             <div className={styles.tech}>
