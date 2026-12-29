@@ -54,7 +54,7 @@ const Projects = () => {
       
       <div className={styles.grid}>
         {projects.map((project, index) => (
-          <article key={index} className={styles.card}>
+          <article key={index} className={project.code ? `${styles.card} ${styles.cardWide}` : styles.card}>
             <div className={styles.cardHeader}>
               <FolderIcon />
               <div className={styles.headerRight}>
